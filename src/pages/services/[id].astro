@@ -18,7 +18,8 @@ export function getStaticPaths() {
 }
 
 const { cat } = Astro.props as { cat: ServiceCategory };
-const anchorOf = (href: string) => href.split('#')[1] ?? '';
+// An item with its own page (no #anchor) gets no id and a link to that page.
+const anchorOf = (href: string) => href.split('#')[1] || undefined;
 
 // Which products sit on top of this kind of work.
 const ventureMap: Record<string, string[]> = {
@@ -66,6 +67,11 @@ const others = serviceCategories.filter((c) => c.id !== cat.id);
                 <h3>{item.label}</h3>
               </div>
               <p>{item.detail}</p>
+              {!item.href.includes('#') && (
+                <a href={url(item.href)} class="btn btn-ghost" style="align-self:flex-start">
+                  Learn more <Icon name="arrow-right" class="btn-icon" />
+                </a>
+              )}
             </article>
           ))
         }
