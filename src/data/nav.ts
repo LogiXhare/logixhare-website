@@ -330,6 +330,14 @@ export const serviceCategories: ServiceCategory[] = [
       'A network topology: an edge router feeding two switches, which fan out to endpoints and an access point',
     items: [
       {
+        label: 'ISP DNS for cache & bandwidth acceleration',
+        href: '/services/isp-dns/',
+        icon: 'zap',
+        blurb: 'Own DNS, CDN steering and a download cache for ISPs.',
+        detail:
+          "A premium service for ISPs: a redundant pair of your own DNS resolvers, CDN steering so subscribers reach the nearest Google, Facebook and Akamai nodes, and an in-network download cache for games and updates. Sized for under or over 50,000 subscribers, with a before-and-after traffic report.",
+      },
+      {
         label: 'Network design & setup',
         href: '/services/#network-consulting',
         icon: 'network',

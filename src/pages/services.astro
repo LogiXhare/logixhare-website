@@ -7,7 +7,8 @@ import { url } from '../lib/url';
 
 // Anchors come straight from the nav data, so a mega-menu link can never
 // point at a section id that doesn't exist on this page.
-const anchorOf = (href: string) => href.split('#')[1] ?? '';
+// An item with its own page (no #anchor) gets no id and a link to that page.
+const anchorOf = (href: string) => href.split('#')[1] || undefined;
 
 const hostingTiers = [
   { name: 'Go', note: 'A first website, done properly.' },
@@ -86,6 +87,12 @@ const hostingTiers = [
                   <h3>{item.label}</h3>
                 </div>
                 <p>{item.detail}</p>
+
+                {!item.href.includes('#') && (
+                  <a href={url(item.href)} class="btn btn-ghost item-more">
+                    Learn more <Icon name="arrow-right" class="btn-icon" />
+                  </a>
+                )}
 
                 {anchorOf(item.href) === 'web-hosting' && (
                   <div class="tier-block">
@@ -253,6 +260,10 @@ const hostingTiers = [
   .item-card {
     padding: 1.75rem;
     scroll-margin-top: 100px;
+  }
+
+  .item-more {
+    margin-top: 1.1rem;
   }
 
   /* The hosting card carries the tier table, so it takes the full row. */

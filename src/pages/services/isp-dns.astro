@@ -1,0 +1,433 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PageIntro from '../../components/lx/PageIntro.astro';
+import Steps from '../../components/lx/Steps.astro';
+import Checks from '../../components/lx/Checks.astro';
+import Faq from '../../components/lx/Faq.astro';
+import type { IconName } from '../../data/icons';
+import { url } from '../../lib/url';
+import '../../styles/pages.css';
+
+const serviceName = 'ISP DNS for Cache & Bandwidth Acceleration';
+const whatsappNumber = '8801714682259';
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  `Hello LogiXhare, I would like a proposal for ${serviceName}.`,
+)}`;
+
+const included: { icon: IconName; title: string; body: string }[] = [
+  {
+    icon: 'server',
+    title: 'Your own recursive resolvers',
+    body: 'A redundant pair of Unbound resolvers inside your network, tuned for your subscriber count, answering only your own subscribers. One can fail or be patched while the other carries everything.',
+  },
+  {
+    icon: 'globe',
+    title: 'CDN steering',
+    body: 'Lookups leave from your own public address, so Google, Facebook, Akamai and other CDNs send subscribers to the nearest node: in Bangladesh, at BDIX or at your upstream, not overseas. Zones your upstream serves from its own CDN resolver are forwarded there.',
+  },
+  {
+    icon: 'database',
+    title: 'Download cache (LANcache)',
+    body: 'Game and update downloads — Steam, Windows Update, PlayStation, Blizzard and more — are kept on fast NVMe storage in your network. The first subscriber fetches a file from the internet; everyone after gets it at LAN speed.',
+  },
+  {
+    icon: 'layers',
+    title: 'Authoritative DNS',
+    body: 'A PowerDNS pair for your own domains and the reverse (PTR) zones of your address space, with the delegation set up at APNIC.',
+  },
+  {
+    icon: 'chart',
+    title: 'Monitoring and alerts',
+    body: 'Query rate, cache hits, failures, failover state, disk and link usage on a dashboard, with alerts to your NOC before subscribers notice.',
+  },
+  {
+    icon: 'clipboard',
+    title: 'Before-and-after report',
+    body: 'We measure your upstream and CDN traffic before go-live and again after, and give you the difference in writing.',
+  },
+];
+
+const plans: { icon: IconName; title: string; fit: string; items: string[] }[] = [
+  {
+    icon: 'building',
+    title: '50,000 subscribers and more',
+    fit: 'Three servers. The cache has its own machine, so heavy downloads never slow DNS down.',
+    items: [
+      'Two equal resolvers, both active, each able to carry the full load alone',
+      'Failover between them in under a second',
+      'A dedicated cache server with NVMe storage and 10G links',
+      'Authoritative DNS on a separate pair of virtual machines',
+    ],
+  },
+  {
+    icon: 'box',
+    title: 'Under 50,000 subscribers',
+    fit: 'Two servers, for a smaller budget. Resolver and cache share the primary, on separate storage.',
+    items: [
+      'Primary: resolver plus download cache, with CPU and memory reserved for DNS',
+      'Secondary: a resolver on modest hardware, ready to carry everything if the primary is down',
+      'If the primary stops, browsing carries on and downloads come straight from the internet',
+      'Authoritative DNS on small virtual machines',
+    ],
+  },
+];
+
+const steps = [
+  { title: 'Measure', body: 'We read your current DNS load, address pools, upstream links and traffic mix, so the design fits your network.' },
+  { title: 'Plan & quote', body: 'A written design, the hardware it needs (yours or new) and a fixed price, matched to your subscriber count.' },
+  { title: 'Build & pilot', body: 'Servers are built and hardened, then tried on a test account and one PPPoE profile before anyone else moves.' },
+  { title: 'Roll out & report', body: 'Profiles move in batches with no forced disconnects, the cache follows, and you get the before-and-after report.' },
+];
+
+const faq = [
+  {
+    q: 'Will subscribers be disconnected during the change?',
+    a: 'No. Only new PPPoE sessions pick up the new DNS servers, so subscribers move over by themselves as they reconnect. Nobody is forced off.',
+  },
+  {
+    q: 'How much upstream bandwidth will we save?',
+    a: 'It depends on your traffic mix, so we measure first instead of promising a number. The biggest gain usually comes from steering CDN traffic to local nodes; the download cache adds to it and makes games and updates much faster.',
+  },
+  {
+    q: 'Does the cache store YouTube, Facebook or Netflix?',
+    a: 'No. Those use encrypted connections and their own caches. What we do for them is make sure your subscribers are sent to the nearest node of their CDN, through DNS.',
+  },
+  {
+    q: 'Can we use servers we already have?',
+    a: 'Yes, if they meet the sizing for your subscriber count. We check them during the measuring step and tell you what, if anything, needs adding.',
+  },
+  {
+    q: 'Who runs it after go-live?',
+    a: 'Your team, with a runbook and the monitoring handed over, or us, as a managed service with a monthly report.',
+  },
+];
+
+const subscriberBands = ['Under 10,000', '10,000 – 50,000', '50,000 – 100,000', 'Over 100,000'];
+---
+
+<BaseLayout
+  title={serviceName}
+  description="Own recursive DNS, CDN steering and an in-network download cache for ISPs in Bangladesh: faster pages, games and updates for subscribers, and more traffic kept off the upstream. From LogiXhare Technologies, Dhaka."
+>
+  <PageIntro
+    eyebrow="Premium service for ISPs"
+    icon="zap"
+    title={serviceName}
+    lede="Your own DNS, CDN steering and a download cache inside your network. Subscribers get faster pages, games and updates, and more of your traffic stays off the upstream."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }]}
+  >
+    <div class="lx-intro-actions">
+      <a href="#enquire" class="btn btn-primary">Request a proposal <Icon name="arrow-right" class="btn-icon" /></a>
+      <a href={whatsappHref} class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><Icon name="chat" class="btn-icon" /> WhatsApp us</a>
+    </div>
+  </PageIntro>
+
+  <section class="section band" id="included">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What’s included</p>
+        <h2>Everything between a subscriber’s click and the content</h2>
+      </div>
+      <div class="lx-grid lx-grid-3">
+        {
+          included.map((item) => (
+            <article class="lx-card card tilt">
+              <div class="lx-card-head">
+                <span class="lx-chip"><Icon name={item.icon} /></span>
+                <h3>{item.title}</h3>
+              </div>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Two designs</p>
+        <h2>Sized to your subscriber count</h2>
+      </div>
+      <div class="lx-grid lx-grid-2">
+        {
+          plans.map((plan) => (
+            <article class="lx-card card">
+              <div class="lx-card-head">
+                <span class="lx-chip"><Icon name={plan.icon} /></span>
+                <h3>{plan.title}</h3>
+              </div>
+              <p>{plan.fit}</p>
+              <Checks items={plan.items} />
+            </article>
+          ))
+        }
+      </div>
+      <p class="isp-dns-note">Pricing depends on your subscriber count, the hardware and the support you choose. Ask for a proposal and we will send a written quote.</p>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2>How a deployment runs</h2>
+      </div>
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>What ISPs ask us first</h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section band" id="enquire">
+    <div class="container isp-dns-enquire">
+      <div class="isp-dns-direct">
+        <p class="eyebrow">Request a proposal</p>
+        <h2>Tell us about your network</h2>
+        <p class="isp-dns-lede">Fill in the form, or reach us directly. We reply with the questions we need answered and then a written proposal.</p>
+        <ul class="isp-dns-channels">
+          <li>
+            <span class="lx-chip"><Icon name="chat" /></span>
+            <div>
+              <span class="isp-dns-label">WhatsApp</span>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">+880 1714‑682259</a>
+            </div>
+          </li>
+          <li>
+            <span class="lx-chip"><Icon name="mail" /></span>
+            <div>
+              <span class="isp-dns-label">Email</span>
+              <a href={`mailto:info@logixhare.com?subject=${encodeURIComponent(serviceName)}`}>info@logixhare.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="lx-chip"><Icon name="phone" /></span>
+            <div>
+              <span class="isp-dns-label">Sales</span>
+              <a href="tel:+8801714682259">+880 1714‑682259</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="isp-dns-form-wrap card">
+        <form id="isp-dns-form" class="isp-dns-form">
+          <div class="field-row">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>ISP name</span>
+              <input type="text" name="isp" required autocomplete="organization" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Subscribers</span>
+            <select name="subscribers">
+              {subscriberBands.map((band) => <option value={band}>{band}</option>)}
+            </select>
+          </label>
+          <label class="field">
+            <span>Anything else we should know</span>
+            <textarea name="message" rows="4" placeholder="Upstream providers, current DNS servers, peak bandwidth…"></textarea>
+          </label>
+          <div class="isp-dns-actions">
+            <button type="submit" name="via" value="whatsapp" class="btn btn-primary">
+              <Icon name="chat" class="btn-icon" /> Send on WhatsApp
+            </button>
+            <button type="submit" name="via" value="email" class="btn btn-ghost">
+              <Icon name="mail" class="btn-icon" /> Send by email
+            </button>
+          </div>
+          <p class="form-note">
+            Nothing is stored on our website. The form opens WhatsApp or your email app with your details filled
+            in, ready for you to send.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="lx-pills">
+        <a class="lx-pill" href={url('/services/network/')}><Icon name="network" line /> IT & networking services</a>
+        <a class="lx-pill" href={url('/tidegard/')}><Icon name="shield" line /> Tidegard DDoS detection</a>
+        <a class="lx-pill" href={url('/contact/')}><Icon name="phone" line /> All contact options</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .isp-dns-note {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .isp-dns-enquire {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+
+  .isp-dns-lede {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0.75rem 0 1.75rem;
+  }
+
+  .isp-dns-channels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .isp-dns-channels li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .isp-dns-channels a {
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .isp-dns-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .isp-dns-form-wrap {
+    padding: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  }
+
+  .isp-dns-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--text);
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.75em 0.9em;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+    border-color: var(--teal);
+  }
+
+  .isp-dns-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .form-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .isp-dns-enquire {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('isp-dns-form') as HTMLFormElement | null;
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
+    const via = submitter?.value === 'email' ? 'email' : 'whatsapp';
+
+    const data = new FormData(form);
+    const get = (key: string) => String(data.get(key) || '').trim();
+    const lines = [
+      'Proposal request: ISP DNS for Cache & Bandwidth Acceleration',
+      `Name: ${get('name')}`,
+      `ISP: ${get('isp')}`,
+      `Phone: ${get('phone')}`,
+      `Email: ${get('email')}`,
+      `Subscribers: ${get('subscribers')}`,
+    ];
+    const message = get('message');
+    if (message) lines.push('', message);
+    const body = lines.join('\n');
+
+    if (via === 'email') {
+      const subject = `ISP DNS proposal — ${get('isp')}`;
+      window.location.href = `mailto:info@logixhare.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else {
+      window.open(`https://wa.me/8801714682259?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    }
+  });
+</script>
